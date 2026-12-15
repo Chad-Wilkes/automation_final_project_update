@@ -7,10 +7,9 @@ describe('My Login application', () => {
     it('should login with valid credentials and navigate to audit history', async () => {
         await LoginPage.homePage()
         await LoginPage.login(TEST_USER, TEST_PASS)
-        await browser.pause(3000)
         await browser.refresh()
-        await LoginPage.accountSettingsLink.click()
-        await LoginPage.auditHistoryTab.click()
+        await LoginPage.clickAccountSettingsLink()
+        await LoginPage.clickAuditHistoryTab()
         await expect(AuditHistoryPage.auditHistoryExpect).toBeExisting()
         await expect(AuditHistoryPage.auditHistoryExpect).toHaveText(
             expect.stringContaining('Account Audit History'))

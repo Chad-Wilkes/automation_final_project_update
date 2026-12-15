@@ -7,25 +7,22 @@ describe('My Login application', () => {
     it('should login with valid credentials', async () => {
         await LoginPage.homePage()
         await LoginPage.login(TEST_USER, TEST_PASS)
-        await browser.pause(5000)
-
         if (await AccountDropdownPage.dashboardExpect.isExisting() === false) {
             await browser.refresh()
         }
-
         await expect(AccountDropdownPage.dashboardExpect).toBeExisting()
         await expect(AccountDropdownPage.dashboardExpect).toHaveText(
             expect.stringContaining('Dashboard'))
     })
 
     it('should open and close account dropdown', async () => {
-        await AccountDropdownPage.accountDropdown.click()
+        await AccountDropdownPage.clickAccountDropdown()
         await expect(AccountDropdownPage.accountDropdownOpen).toBeExisting()
         await expect(AccountDropdownPage.accountDropdownOpen).toHaveText(
             expect.stringContaining('Accounts'))
-        await AccountDropdownPage.accountDropdown.click()
+        await AccountDropdownPage.clickAccountDropdown()
         await expect(AccountDropdownPage.accountDropdownOpen).not.toBeExisting()
-        await AccountDropdownPage.accountDropdown.click()
+        await AccountDropdownPage.clickAccountDropdown()
         await expect(AccountDropdownPage.accountDropdownOpen).toBeExisting()
         await expect(AccountDropdownPage.accountDropdownOpen).toHaveText(
             expect.stringContaining('Accounts'))
@@ -34,7 +31,7 @@ describe('My Login application', () => {
     })
 
     it('should open account dropdown and click on settings', async () => {
-        await AccountDropdownPage.accountDropdown.click()
+        await AccountDropdownPage.clickAccountDropdown()
         await expect(AccountDropdownPage.accountDropdownOpen).toBeExisting()
         await expect(AccountDropdownPage.accountDropdownOpen).toHaveText(
             expect.stringContaining('Accounts'))
@@ -43,24 +40,24 @@ describe('My Login application', () => {
     })
 
     it('should switch from MTECH QA - Scale to MTECH QA - Growth', async () => {
-        await AccountDropdownPage.accountDropdown.click()
-        await AccountDropdownPage.switchToScale.click()
-        await AccountDropdownPage.accountDropdown.click()
-        await AccountDropdownPage.switchToGrowth.click()
+        await AccountDropdownPage.clickAccountDropdown()
+        await AccountDropdownPage.clickSwitchToScale()
+        await AccountDropdownPage.clickAccountDropdown()
+        await AccountDropdownPage.clickSwitchToGrowth()
         await expect(AccountDropdownPage.currentAccountGrowth).toBeExisting()
     })
 
     it('should verify that Terms of Service, Privacy Policy, and Data Agreement links work', async () => {
-        await AccountDropdownPage.accountDropdown.click()
-        await AccountDropdownPage.termsOfServiceLink.click()
+        await AccountDropdownPage.clickAccountDropdown()
+        await AccountDropdownPage.clickTermsOfServiceLink()
         await expect(AccountDropdownPage.termsOfServiceExpect).toBeExisting()
         await browser.keys('Escape')
-        await AccountDropdownPage.accountDropdown.click()
-        await AccountDropdownPage.privacyPolicyLink.click()
+        await AccountDropdownPage.clickAccountDropdown()
+        await AccountDropdownPage.clickPrivacyPolicyLink()
         await expect(AccountDropdownPage.privacyPolicyExpect).toBeExisting()
         await browser.keys('Escape')
-        await AccountDropdownPage.accountDropdown.click()
-        await AccountDropdownPage.dataAgreementLink.click()
+        await AccountDropdownPage.clickAccountDropdown()
+        await AccountDropdownPage.clickDataAgreementLink()
         await expect(AccountDropdownPage.dataAgreementExpect).toBeExisting()
         await browser.keys('Escape')
     })

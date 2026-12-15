@@ -7,6 +7,10 @@ class AccountsPage extends BasePage {
         return $('[data-testid="menu-account-popover-button"]');
     }
 
+    async clickAccountDropdown () {
+        await this.accountDropdown.click();
+    }
+
     get settingsLink () {
         return $('[data-testid="account-control-settings-button"');
     }
@@ -19,20 +23,40 @@ class AccountsPage extends BasePage {
         return $('span.fui-Text=MTECH QA - Scale')
     }
 
+    async clickSwitchToScale () {
+        await this.switchToScale.click();
+    }
+
     get switchToGrowth () {
         return $('span.fui-Text=MTECH QA - Growth')
+    }
+
+    async clickSwitchToGrowth () {
+        await this.switchToGrowth.click();
     }
 
     get termsOfServiceLink () {
         return $('[data-testid="menu-terms-of-service-link"]')
     }
 
+    async clickTermsOfServiceLink () {
+        await this.termsOfServiceLink.click();
+    }
+
     get privacyPolicyLink () {
         return $('[data-testid="menu-privacy-policy-link"]')
     }
-    
+
+    async clickPrivacyPolicyLink () {
+        await this.privacyPolicyLink.click();
+    }
+
     get dataAgreementLink () {
         return $('[data-testid="menu-data-processing-agreement-link"]')
+    }
+
+    async clickDataAgreementLink () {
+        await this.dataAgreementLink.click();
     }
 
     get dashboardExpect () {

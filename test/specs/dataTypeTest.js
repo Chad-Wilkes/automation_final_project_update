@@ -12,11 +12,8 @@ describe('My Login application', () => {
     it('should login with valid credentials and navigate to case data types page', async () => {
         await LoginPage.homePage()
         await LoginPage.login(TEST_USER, TEST_PASS)
-        await browser.pause(3000)
-        await browser.refresh()
-        await browser.pause(3000)
-        await LoginPage.accountSettingsLink.click()
-        await LoginPage.dataTypesLink.click()
+        await LoginPage.clickAccountSettingsLink()
+        await LoginPage.clickDataTypesLink()
         await expect(CaseDataPage.caseDataTypesExpect).toBeExisting()
         await expect(CaseDataPage.caseDataTypesExpect).toHaveText(
             expect.stringContaining('Case Data Types'))
@@ -53,7 +50,7 @@ describe('My Login application', () => {
 
     it('saves only the first 75 characters when 76 are entered', async () => {
         await CaseDataPage.inputAddCase.setValue(OVER_B)
-        await CaseDataPage.btnAddCase.click()
+        await CaseDataPage.clickbtnAddCase()
         await expect(CaseDataPage.savedCaseType(MAX_B)).toBeDisplayed()
     })
 

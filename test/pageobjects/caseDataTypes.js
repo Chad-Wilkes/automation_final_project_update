@@ -11,6 +11,10 @@ class CaseDataPage extends BasePage {
         return $('[data-testid="case-type-panel-add-button"]');
     }
 
+    async clickbtnAddCase () {
+        await this.btnAddCase.click();
+    }
+
     async addCaseDataType (caseDataType) {
         await this.inputAddCase.setValue(caseDataType);
         await this.btnAddCase.click();

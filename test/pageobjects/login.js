@@ -73,8 +73,16 @@ class LoginPage extends BasePage {
         return $('[data-testid="vert-nav-account-settings"]');
     }
 
+    async clickAccountSettingsLink () {
+        await this.accountSettingsLink.click();
+    }
+
     get dataTypesLink () {
         return $('[data-testid="account-settings-case-data-tab"]');
+    }
+
+    async clickDataTypesLink () {
+        await this.dataTypesLink.click();
     }
 
     get logOutLinkVisible () {
