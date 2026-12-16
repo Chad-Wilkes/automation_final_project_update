@@ -3,6 +3,26 @@ import BasePage from './base.js';
 
 class AuditHistoryPage extends BasePage {
 
+    get auditHistoryTab () {
+        return $('span.fui-Tab__content=Audit History')
+    }
+
+    async clickAuditHistoryTab () {
+        await this.auditHistoryTab.click()
+    }
+
+    get accountSettingsLink () {
+        return $('[data-testid="vert-nav-account-settings"]');
+    }
+
+    async clickAccountSettingsLink () {
+        await this.accountSettingsLink.click();
+    }
+
+    async clickAccountSettingsLink () {
+        await this.accountSettingsLink.click();
+    }
+
     get expectedHeaders () {
         return ['When', 'Actor', 'Action', 'Object', 'Detail']
     }

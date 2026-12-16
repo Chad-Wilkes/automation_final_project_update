@@ -7,9 +7,9 @@ describe('My Login application', () => {
     it('should login with valid credentials and navigate to audit history', async () => {
         await LoginPage.homePage()
         await LoginPage.login(TEST_USER, TEST_PASS)
-        await browser.refresh()
-        await LoginPage.clickAccountSettingsLink()
-        await LoginPage.clickAuditHistoryTab()
+        // await browser.refresh()
+        await AuditHistoryPage.clickAccountSettingsLink()
+        await AuditHistoryPage.clickAuditHistoryTab()
         await expect(AuditHistoryPage.auditHistoryExpect).toBeExisting()
         await expect(AuditHistoryPage.auditHistoryExpect).toHaveText(
             expect.stringContaining('Account Audit History'))
@@ -37,8 +37,8 @@ describe('My Login application', () => {
 
     it('should close the account audit history table', async () => {
         await AuditHistoryPage.clickCloseAuditHistory()
-        await expect(LoginPage.auditHistoryTab).toBeDisplayed()
-        await expect(LoginPage.auditHistoryTab).toHaveText(
+        await expect(AuditHistoryPage.auditHistoryTab).toBeDisplayed()
+        await expect(AuditHistoryPage.auditHistoryTab).toHaveText(
                 expect.stringContaining('Audit History'))
     })
 })

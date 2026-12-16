@@ -12,8 +12,8 @@ describe('My Login application', () => {
     it('should login with valid credentials and navigate to case data types page', async () => {
         await LoginPage.homePage()
         await LoginPage.login(TEST_USER, TEST_PASS)
-        await LoginPage.clickAccountSettingsLink()
-        await LoginPage.clickDataTypesLink()
+        await CaseDataPage.clickAccountSettingsLink()
+        await CaseDataPage.clickDataTypesLink()
         await expect(CaseDataPage.caseDataTypesExpect).toBeExisting()
         await expect(CaseDataPage.caseDataTypesExpect).toHaveText(
             expect.stringContaining('Case Data Types'))

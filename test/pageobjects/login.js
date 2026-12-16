@@ -69,28 +69,8 @@ class LoginPage extends BasePage {
         await this.logoutButton.click();
     }
 
-    get accountSettingsLink () {
-        return $('[data-testid="vert-nav-account-settings"]');
-    }
-
-    async clickAccountSettingsLink () {
-        await this.accountSettingsLink.click();
-    }
-
-    get dataTypesLink () {
-        return $('[data-testid="account-settings-case-data-tab"]');
-    }
-
-    async clickDataTypesLink () {
-        await this.dataTypesLink.click();
-    }
-
     get logOutLinkVisible () {
         return $('[data-testid="vert-nav-logout"]');
-    }
-
-    get auditHistoryTab () {
-        return $('span.fui-Tab__content=Audit History')
     }
 
     homePage () {

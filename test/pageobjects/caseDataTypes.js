@@ -3,6 +3,22 @@ import BasePage from './base.js'
 
 class CaseDataPage extends BasePage {
 
+    get accountSettingsLink () {
+        return $('[data-testid="vert-nav-account-settings"]');
+    }
+
+    async clickAccountSettingsLink () {
+        await this.accountSettingsLink.click();
+    }
+
+    get dataTypesLink () {
+        return $('[data-testid="account-settings-case-data-tab"]');
+    }
+
+    async clickDataTypesLink () {
+        await this.dataTypesLink.click();
+    }
+
     get inputAddCase () {
         return $('input[data-testid="case-type-panel-type-input"]');
     }

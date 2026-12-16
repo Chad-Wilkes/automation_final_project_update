@@ -7,9 +7,9 @@ describe('My Login application', () => {
     it('should login with valid credentials', async () => {
         await LoginPage.homePage()
         await LoginPage.login(TEST_USER, TEST_PASS)
-        if (await AccountDropdownPage.dashboardExpect.isExisting() === false) {
-            await browser.refresh()
-        }
+        // if (await AccountDropdownPage.dashboardExpect.isExisting() === false) {
+        //     await browser.refresh()
+        // }
         await expect(AccountDropdownPage.dashboardExpect).toBeExisting()
         await expect(AccountDropdownPage.dashboardExpect).toHaveText(
             expect.stringContaining('Dashboard'))
