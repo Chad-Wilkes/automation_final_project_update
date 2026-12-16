@@ -1,7 +1,6 @@
 import { expect } from '@wdio/globals'
 import LoginPage from '../pageobjects/login.js'
 import {TEST_USER, TEST_PASS} from '../pageobjects/creds.js'
-import login from '../pageobjects/login.js'
 
 describe('My Login application', () => {
     beforeEach(async () => {

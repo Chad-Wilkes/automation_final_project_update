@@ -61,18 +61,6 @@ class LoginPage extends BasePage {
         return $('[data-testid="login-error-text"]');
     }
 
-    get logoutButton () {
-        return $('[data-testid="menu-logout-button"]');
-    }
-
-    async logout () {
-        await this.logoutButton.click();
-    }
-
-    get logOutLinkVisible () {
-        return $('[data-testid="vert-nav-logout"]');
-    }
-
     homePage () {
         return super.loginPage();
     }
