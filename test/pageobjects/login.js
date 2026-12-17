@@ -35,7 +35,7 @@ class LoginPage extends BasePage {
         await this.btnSubmit.click();
 
         if (!(await this.dashboardExpect.waitForExist({ timeout: 10000 }).catch(() => false))) {
-        await browser.refresh();
+            await browser.refresh();
         }
     }
 

@@ -46,16 +46,22 @@ describe('My Login application', () => {
     })
 
     it('should verify that Terms of Service, Privacy Policy, and Data Agreement links work', async () => {
+        
         await AccountDropdownPage.clickAccountDropdown()
         await AccountDropdownPage.clickTermsOfServiceLink()
+        await AccountDropdownPage.termsOfServiceExpect.waitForDisplayed()
         await expect(AccountDropdownPage.termsOfServiceExpect).toBeExisting()
         await browser.keys('Escape')
+
         await AccountDropdownPage.clickAccountDropdown()
         await AccountDropdownPage.clickPrivacyPolicyLink()
+        await AccountDropdownPage.privacyPolicyExpect.waitForDisplayed()
         await expect(AccountDropdownPage.privacyPolicyExpect).toBeExisting()
         await browser.keys('Escape')
+
         await AccountDropdownPage.clickAccountDropdown()
         await AccountDropdownPage.clickDataAgreementLink()
+        await AccountDropdownPage.dataAgreementExpect.waitForDisplayed()
         await expect(AccountDropdownPage.dataAgreementExpect).toBeExisting()
         await browser.keys('Escape')
     })
