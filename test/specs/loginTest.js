@@ -24,31 +24,31 @@ describe('My Login application', () => {
     })
 
     it('should login with invalid password', async () => {
-        await LoginPage.login(TEST_USER, 'InvalidPassword')
+        await LoginPage.loginTest(TEST_USER, 'InvalidPassword')
         await expect(LoginPage.invalidLoginExpect).toBeExisting()
         await expect(LoginPage.invalidLoginExpect).toHaveText(
             expect.stringContaining('The username or password you entered is incorrect.'))
     })
 
     it('should login with invalid email', async () => {
-        await LoginPage.login('fake@email.com', TEST_PASS)
+        await LoginPage.loginTest('fake@email.com', TEST_PASS)
         await expect(LoginPage.invalidLoginExpect).toBeExisting()
         await expect(LoginPage .invalidLoginExpect).toHaveText(
             expect.stringContaining('The username or password you entered is incorrect.'))
     })
 
     it('should disable the login button when both fields are blank', async () => {
-        await LoginPage.login('', '')
+        await LoginPage.loginTest('', '')
         await expect(LoginPage.btnSubmit).toBeDisabled()
     })
 
     it('should disable the login button when username field is blank', async () => {
-        await LoginPage.login('', TEST_PASS)
+        await LoginPage.loginTest('', TEST_PASS)
         await expect(LoginPage.btnSubmit).toBeDisabled()
     })
 
     it('should disable the login button when password field is blank', async () => {
-        await LoginPage.login(TEST_USER, '')
+        await LoginPage.loginTest(TEST_USER, '')
         await expect(LoginPage.btnSubmit).toBeDisabled()
     })
 

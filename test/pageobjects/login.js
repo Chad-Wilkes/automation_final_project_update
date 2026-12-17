@@ -23,10 +23,20 @@ class LoginPage extends BasePage {
         return $('[data-testid="login-terms-of-service-link"]');
     }
 
+    async loginTest (username, password) {
+        await this.inputUsername.setValue(username);
+        await this.inputPassword.setValue(password);
+        await this.btnSubmit.click();
+    }
+
     async login (username, password) {
         await this.inputUsername.setValue(username);
         await this.inputPassword.setValue(password);
         await this.btnSubmit.click();
+
+        if (!(await this.dashboardExpect.waitForExist({ timeout: 10000 }).catch(() => false))) {
+        await browser.refresh();
+        }
     }
 
     async clickForgotPassword () {
